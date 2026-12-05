@@ -1,13 +1,23 @@
 # ASCII Loomscape
 
-A modular generative graphics engine for designing, animating,
-rendering, and exporting procedural visual compositions.
+A modular, procedural graphics engine for designing, animating, rendering, and exporting visual compositions using high-detail ASCII.
 
 ## Vision
 
-Create a creative engine that combines procedural geometry,
-animation, simulation, and multiple rendering styles.
+Build a creative engine that combines procedural geometry, animation, simulation, and an expressive ASCII rendering pipeline. The engine prioritizes dense spatial character coverage, fine visual detail, deterministic animation, and seamless looping.
 
-## Status
+## V1 Direction
 
-Early architecture and exploration phase.
+- ASCII-only rendering, with monochrome and ANSI-coloured output.
+- 2.5D scenes using orthographic projection and continuous depth.
+- Hybrid scene graph + evaluation systems architecture.
+- Vector-first and procedural geometry.
+- Reusable appearance profiles rather than a heavyweight material system.
+- Deterministic frame evaluation at arbitrary timestamps.
+- Terminal preview, PNG export, PNG sequences, and MP4 production.
+
+Other rendering styles and a visual editor/control hub are intentionally deferred until the core engine is producing compelling artwork.
+
+## Project Status
+
+Architecture and repository foundation. See [the V1 architecture blueprint](docs/architecture/v1-architecture.md) for the current design direction and [the roadmap](docs/roadmap/README.md) for planned milestones.
