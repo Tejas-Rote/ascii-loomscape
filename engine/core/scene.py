@@ -14,6 +14,7 @@ from engine.core.evaluated_scene import (
 from engine.core.evaluated_transform import EvaluatedTransform
 from engine.core.evaluation import EvaluationContext
 from engine.core.scene_object import SceneObject
+from engine.simulation.particle_system import ParticleSystem
 
 
 def _freeze_value(value: Any) -> Any:
@@ -64,7 +65,7 @@ def _apply_transform_animations(
 
 @dataclass
 class Scene:
-    """Root container for all objects and animations in a scene."""
+    """Root container for all objects, animations, and evaluated systems."""
 
     name: str = "Untitled Scene"
 
@@ -192,6 +193,18 @@ class Scene:
                 for animation in object_animations
             )
 
+            particle_system = obj.get_component(ParticleSystem)
+            particle_system_states = (
+                (
+                    particle_system.evaluate(
+                        context.time,
+                        world_matrix=world_matrix,
+                    ),
+                )
+                if particle_system is not None
+                else ()
+            )
+
             evaluated_objects.append(
                 EvaluatedObject(
                     id=obj.id,
@@ -202,6 +215,7 @@ class Scene:
                     visible=effective_visibility,
                     geometries=tuple(obj.geometries),
                     animated_properties=animated_properties,
+                    particle_system_states=particle_system_states,
                 )
             )
 
