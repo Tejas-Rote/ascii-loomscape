@@ -6,6 +6,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from engine.simulation.particle import Particle
+from engine.simulation.space import ParticleSpace
 
 Vector3 = NDArray[np.float64]
 
@@ -55,6 +56,7 @@ class ParticleEmitter:
     stop_time: float | None = None
 
     seed: int = 0
+    space: ParticleSpace = ParticleSpace.WORLD
     id: UUID = field(default_factory=uuid4)
 
     def __post_init__(self) -> None:
@@ -122,6 +124,9 @@ class ParticleEmitter:
 
         if self.stop_time is not None and self.stop_time <= self.start_time:
             raise ValueError("Stop time must be greater than start time.")
+
+        if not isinstance(self.space, ParticleSpace):
+            raise TypeError("space must be a ParticleSpace")
 
         if not isinstance(self.seed, int) or isinstance(self.seed, bool) or self.seed < 0:
             raise ValueError("Seed must be a non-negative integer.")
