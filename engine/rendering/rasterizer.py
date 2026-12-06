@@ -4,6 +4,7 @@ import numpy as np
 
 from engine.core.camera import OrthographicCamera
 from engine.geometry.curves.bezier import CubicBezier
+from engine.geometry.organic.surface import SurfacePatch
 from engine.geometry.primitives.line import Line
 from engine.geometry.primitives.point import Point
 from engine.geometry.primitives.polygon import Polygon
@@ -58,7 +59,7 @@ def _distance_to_segment(
 
 
 def rasterize_geometry(
-    geometry: Point | Line | Polygon | CubicBezier,
+    geometry: Point | Line | Polygon | CubicBezier | SurfacePatch,
     world_matrix: np.ndarray,
     camera: OrthographicCamera,
     config: RenderConfig,
@@ -72,7 +73,7 @@ def rasterize_geometry(
         local_vertices = [geometry.coordinates]
     elif isinstance(geometry, Line):
         local_vertices = [geometry.start.coordinates, geometry.end.coordinates]
-    elif isinstance(geometry, Polygon):
+    elif isinstance(geometry, (Polygon, SurfacePatch)):
         local_vertices = [vertex.coordinates for vertex in geometry.vertices]
     elif isinstance(geometry, CubicBezier):
         local_vertices = [vertex.coordinates for vertex in geometry.sample()]
@@ -84,11 +85,21 @@ def rasterize_geometry(
         for vertex in local_vertices
     ]
     depth = float(np.mean([vertex[2] for vertex in projected]))
+    if isinstance(geometry, SurfacePatch) and geometry.style is not None:
+        style = geometry.style
     samples = config.sample_count
     radius = 0.48
 
-    for row in range(rows):
-        for column in range(columns):
+    # Restrict sampling to the projected geometry bounds. Petal surfaces consist
+    # of many small patches; scanning the entire frame for every patch is wasteful.
+    margin = 1.0
+    min_column = max(0, int(np.floor(min(vertex[0] for vertex in projected) - margin)))
+    max_column = min(columns, int(np.ceil(max(vertex[0] for vertex in projected) + margin)))
+    min_row = max(0, int(np.floor(min(vertex[1] for vertex in projected) - margin)))
+    max_row = min(rows, int(np.ceil(max(vertex[1] for vertex in projected) + margin)))
+
+    for row in range(min_row, max_row):
+        for column in range(min_column, max_column):
             hits = 0
             for sy in range(samples):
                 y = row + (sy + 0.5) / samples

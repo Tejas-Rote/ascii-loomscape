@@ -205,6 +205,17 @@ class Scene:
                 else ()
             )
 
+            evaluated_geometries = list(obj.geometries)
+            procedural_evaluator = getattr(obj, "evaluate_geometry", None)
+            if callable(procedural_evaluator):
+                animated_values = {item.property_path: item.value for item in animated_properties}
+                generated = (
+                    procedural_evaluator(context, bloom=float(animated_values["bloom"]))
+                    if "bloom" in animated_values
+                    else procedural_evaluator(context)
+                )
+                evaluated_geometries.extend(generated)
+
             evaluated_objects.append(
                 EvaluatedObject(
                     id=obj.id,
@@ -213,7 +224,7 @@ class Scene:
                     transform=evaluated_transform,
                     world_matrix=world_matrix,
                     visible=effective_visibility,
-                    geometries=tuple(obj.geometries),
+                    geometries=tuple(evaluated_geometries),
                     animated_properties=animated_properties,
                     particle_system_states=particle_system_states,
                     particle_system_spaces=(
