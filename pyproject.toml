@@ -9,16 +9,10 @@ version = "0.1.0"
 description = "A procedural graphics engine for high-detail ASCII compositions."
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = [
-    "numpy>=2.0",
-]
+dependencies = ["numpy>=2.0"]
 
 [project.optional-dependencies]
-dev = [
-    "pytest>=8.0",
-    "pytest-cov>=5.0",
-    "ruff>=0.9",
-]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.9"]
 
 [tool.setuptools.packages.find]
 include = ["engine*"]
@@ -27,6 +21,7 @@ include = ["engine*"]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_functions = ["test_*"]
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100

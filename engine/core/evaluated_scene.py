@@ -1,32 +1,41 @@
 from dataclasses import dataclass
+from typing import Any
 from uuid import UUID
 
 import numpy as np
 from numpy.typing import NDArray
 
+from engine.core.evaluated_transform import EvaluatedTransform
+from engine.geometry.base import Geometry
+
 Matrix4 = NDArray[np.float64]
 
 
 @dataclass(frozen=True)
+class AnimatedProperty:
+    """An evaluated animated property belonging to a scene object."""
+
+    property_path: str
+    value: Any
+
+
+@dataclass(frozen=True)
 class EvaluatedObject:
-    """
-    Immutable snapshot of a scene object at a particular time.
-    """
+    """Immutable snapshot of a scene object at a particular time."""
 
     id: UUID
     name: str
     parent_id: UUID | None
+    transform: EvaluatedTransform
     world_matrix: Matrix4
     visible: bool
+    geometries: tuple[Geometry, ...]
+    animated_properties: tuple[AnimatedProperty, ...] = ()
 
 
 @dataclass(frozen=True)
 class EvaluatedScene:
-    """
-    Snapshot of the complete scene at a specific timestamp.
-
-    This is the representation consumed by future rendering systems.
-    """
+    """Snapshot of the complete scene at a specific timestamp."""
 
     time: float
     frame: int
