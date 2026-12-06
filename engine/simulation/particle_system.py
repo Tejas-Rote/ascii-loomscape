@@ -39,6 +39,10 @@ class _LocalSpaceForceAdapter(Force):
 
         self._world_matrix = matrix
 
+    @property
+    def is_constant(self) -> bool:
+        return self._force_field.is_constant
+
     def acceleration(
         self,
         particle: Particle,

@@ -120,3 +120,28 @@ def test_analytical_integrator_rejects_expired_particle(
             particle.birth_time + particle.lifetime,
             ForceField(),
         )
+
+
+def test_analytical_integrator_rejects_time_or_position_dependent_force(
+    integrator,
+    particle,
+):
+    from engine.simulation.forces.wind import Wind
+
+    field = ForceField(forces=[Wind()])
+
+    with pytest.raises(ValueError, match="requires a constant force field"):
+        integrator.integrate(particle, 1.0, field)
+
+
+def test_analytical_integrator_accepts_constant_wind(
+    integrator,
+    particle,
+):
+    from engine.simulation.forces.wind import Wind
+
+    field = ForceField(forces=[Wind(strength=2.0, temporal_amplitude=0.0, spatial_amplitude=0.0)])
+
+    result = integrator.integrate(particle, 1.0, field)
+
+    np.testing.assert_allclose(result.velocity, [4.0, 0.0, 0.0])

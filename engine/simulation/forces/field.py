@@ -67,6 +67,11 @@ class ForceField:
 
         return total
 
+    @property
+    def is_constant(self) -> bool:
+        """Whether every registered force contributes constant acceleration."""
+        return all(force.is_constant for force in self.forces)
+
     def clear(self) -> None:
         """Remove all registered forces."""
         self.forces.clear()

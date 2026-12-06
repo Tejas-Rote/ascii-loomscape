@@ -1,31 +1,47 @@
-# M2.7.4 — Particle Scene Demonstration
+# M2.8 — Particle System API Polish & Acceptance
 
 ## Goal
 
-Provide an end-to-end example that combines the particle simulation system with
-the scene graph and animation system.
+Stabilize the particle simulation's public entry point, clarify its evaluation
+contract, and prevent an invalid integrator/force-field combination from
+silently producing inaccurate results.
 
 ## Delivered
 
-- `create_firefly_meadow()` builds a deterministic procedural scene.
-- The scene contains a simple ground polygon and two particle-emitter objects.
-- The left emitter uses local-space particles and an animated scene-object transform.
-- The right emitter uses world-space particles.
-- Both systems combine gravity and deterministic time-/position-varying wind.
-- Both systems use fixed-step integration for the time-varying force field.
-- Particle lifetime, position, velocity, and size variation are exercised.
-- `evaluate_firefly_meadow()` provides a convenient timestamp-based evaluation helper.
-- A runnable terminal demonstration prints active particle counts and sample positions.
-- Integration tests cover scene composition, coordinate-space configuration, animated
-  transforms, active particle evaluation, deterministic out-of-order evaluation,
-  appearance variation, and non-mutation of persistent particle stores.
+- Added a curated public API in `engine.simulation` for particles, emitters,
+  coordinate spaces, stores, evaluated states, forces, integrators, and systems.
+- Added `Force.is_constant` capability metadata. Custom forces default to
+  non-constant; `Gravity` is constant; `Wind` reports constant only when its
+  configured variation is disabled or its strength is zero.
+- Added `ForceField.is_constant` aggregation.
+- Made `AnalyticalIntegrator` reject force fields that vary with particle state
+  or scene time, with guidance to use `FixedStepIntegrator`.
+- Preserved analytical integration for empty fields, gravity, and explicitly
+  constant wind configurations.
+- Added a public API quick-start example and API documentation.
+- Added acceptance tests for public imports, public construction/evaluation,
+  constant-force classification, and analytical-integrator validation.
 
-## Important scope note
+## Evaluation contract
 
-The local-space particle system uses the emitter object's evaluated world transform
-as constant over each particle's simulated lifetime. This is the current M2.7.2
-coordinate-space behavior; the example does not claim to implement transform-history
-integration for moving emitters.
+- `ParticleSystem.evaluate(scene_time)` is stateless and evaluates from
+  deterministic emitter output plus explicitly stored particles.
+- `ParticleSystem.emit_until(scene_time)` explicitly materializes emitted
+  particles in the persistent store; repeated calls avoid duplicate IDs.
+- Particle lifetime uses `[birth_time, birth_time + lifetime)`: included at
+  birth, excluded at exact expiration.
+- Analytical integration is valid only for constant acceleration. Varying
+  time- or position-dependent forces require fixed-step integration.
 
-The example produces evaluated particle data only. It does not render ASCII or export
-an animation; those capabilities belong to later milestones.
+## Validation
+
+- Full test suite: 610 passed.
+- Public API quick-start executed successfully.
+- Firefly meadow example executed successfully.
+- Ruff is not installed in the package-building environment; run Ruff locally.
+
+## Scope
+
+This milestone does not add a renderer, particle appearance profiles, GPU
+simulation, collision handling, or transform-history integration for moving
+local-space emitters.

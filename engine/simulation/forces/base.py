@@ -11,6 +11,16 @@ Vector3 = NDArray[np.float64]
 class Force(ABC):
     """Base interface for deterministic particle acceleration fields."""
 
+    @property
+    def is_constant(self) -> bool:
+        """Whether acceleration is independent of particle state and time.
+
+        Custom forces default to ``False`` so analytical integration cannot
+        silently approximate a varying force as constant. Override this only
+        when the force is genuinely constant for every particle and timestamp.
+        """
+        return False
+
     @abstractmethod
     def acceleration(
         self,

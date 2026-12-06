@@ -1,14 +1,24 @@
-# M2.7.4 File Manifest
+# M2.8 File Manifest
+
+All paths are relative to the repository root.
 
 ## New files
 
-- `tests/core/test_firefly_meadow.py`
+- `docs/simulation/particle-system.md`
+- `examples/particle_system/api_quickstart.py`
+- `tests/simulation/test_public_api.py`
 - `MILESTONE_NOTES.md`
 - `FILE_MANIFEST.md`
 
-## Replaced files
+## Replaced or updated files
 
-- `examples/particle_system/drifting_particles.py`
-- `examples/particle_system/__init__.py`
-
-All paths in this package are relative to the repository root.
+- `engine/simulation/__init__.py`
+- `engine/simulation/forces/base.py`
+- `engine/simulation/forces/field.py`
+- `engine/simulation/forces/gravity.py`
+- `engine/simulation/forces/wind.py`
+- `engine/simulation/integration/analytical.py`
+- `engine/simulation/particle_system.py`
+- `tests/simulation/forces/test_field.py`
+- `tests/simulation/integration/test_analytical.py`
+- `README.md`
