@@ -7,6 +7,7 @@ from numpy.typing import NDArray
 
 from engine.core.evaluated_transform import EvaluatedTransform
 from engine.geometry.base import Geometry
+from engine.simulation.state import ParticleSystemState
 
 Matrix4 = NDArray[np.float64]
 
@@ -31,6 +32,7 @@ class EvaluatedObject:
     visible: bool
     geometries: tuple[Geometry, ...]
     animated_properties: tuple[AnimatedProperty, ...] = ()
+    particle_system_states: tuple[ParticleSystemState, ...] = ()
 
 
 @dataclass(frozen=True)
