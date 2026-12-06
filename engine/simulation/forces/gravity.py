@@ -28,6 +28,10 @@ class Gravity(Force):
         acceleration.setflags(write=False)
         object.__setattr__(self, "acceleration_vector", acceleration)
 
+    @property
+    def is_constant(self) -> bool:
+        return True
+
     def acceleration(
         self,
         particle: Particle,

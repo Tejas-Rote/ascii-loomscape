@@ -26,6 +26,12 @@ class AnalyticalIntegrator(Integrator):
         if age >= particle.lifetime:
             raise ValueError("Cannot integrate an expired particle.")
 
+        if not force_field.is_constant:
+            raise ValueError(
+                "AnalyticalIntegrator requires a constant force field. "
+                "Use FixedStepIntegrator for time- or position-dependent forces."
+            )
+
         acceleration = np.asarray(
             force_field.acceleration(particle, particle.birth_time),
             dtype=np.float64,

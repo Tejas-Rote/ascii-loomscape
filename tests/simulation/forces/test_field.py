@@ -170,3 +170,24 @@ def test_force_field_rejects_non_finite_force_output(particle):
 
     with pytest.raises(ValueError):
         field.acceleration(particle, 0.0)
+
+
+def test_empty_force_field_is_constant():
+    assert ForceField().is_constant
+
+
+def test_force_field_with_gravity_is_constant():
+    assert ForceField(forces=[Gravity()]).is_constant
+
+
+def test_force_field_with_default_wind_is_not_constant():
+    assert not ForceField(forces=[Wind()]).is_constant
+
+
+def test_force_field_with_non_varying_wind_is_constant():
+    wind = Wind(temporal_amplitude=0.0, spatial_amplitude=0.0)
+    assert ForceField(forces=[wind]).is_constant
+
+
+def test_zero_strength_wind_is_constant():
+    assert ForceField(forces=[Wind(strength=0.0)]).is_constant

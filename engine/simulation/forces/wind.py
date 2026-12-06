@@ -66,6 +66,13 @@ class Wind(Force):
         if self.spatial_frequency < 0.0:
             raise ValueError("Spatial frequency cannot be negative.")
 
+    @property
+    def is_constant(self) -> bool:
+        """Whether this configuration reduces to constant acceleration."""
+        return self.strength == 0.0 or (
+            self.temporal_amplitude == 0.0 and self.spatial_amplitude == 0.0
+        )
+
     def acceleration(
         self,
         particle: Particle,

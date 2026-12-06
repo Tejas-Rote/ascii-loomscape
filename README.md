@@ -21,3 +21,14 @@ Other rendering styles and a visual editor/control hub are intentionally deferre
 ## Project Status
 
 Architecture and repository foundation. See [the V1 architecture blueprint](docs/architecture/v1-architecture.md) for the current design direction and [the roadmap](docs/roadmap/README.md) for planned milestones.
+
+## Particle simulation
+
+The particle simulation API is available through `engine.simulation`. See the
+[Particle Simulation API guide](docs/simulation/particle-system.md) for a quick
+start, integrator selection guidance, deterministic evaluation semantics, and
+lifecycle boundaries. Run the public API example with:
+
+```bash
+python -m examples.particle_system.api_quickstart
+```
