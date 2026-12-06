@@ -216,6 +216,11 @@ class Scene:
                     geometries=tuple(obj.geometries),
                     animated_properties=animated_properties,
                     particle_system_states=particle_system_states,
+                    particle_system_spaces=(
+                        (particle_system.emitter.space.value,)
+                        if particle_system is not None
+                        else ()
+                    ),
                 )
             )
 

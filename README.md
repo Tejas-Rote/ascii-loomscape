@@ -22,13 +22,25 @@ Other rendering styles and a visual editor/control hub are intentionally deferre
 
 Architecture and repository foundation. See [the V1 architecture blueprint](docs/architecture/v1-architecture.md) for the current design direction and [the roadmap](docs/roadmap/README.md) for planned milestones.
 
-## Particle simulation
+## ASCII Renderer (M3)
 
-The particle simulation API is available through `engine.simulation`. See the
-[Particle Simulation API guide](docs/simulation/particle-system.md) for a quick
-start, integrator selection guidance, deterministic evaluation semantics, and
-lifecycle boundaries. Run the public API example with:
+The renderer consumes an evaluated scene and produces a shared `ASCIIFrame` for terminal or PNG output.
 
-```bash
-python -m examples.particle_system.api_quickstart
+```python
+from engine.core.camera import OrthographicCamera
+from engine.core.evaluation import EvaluationContext
+from engine.rendering import ASCIIRenderer, RenderConfig
+from engine.rendering.output import PNGOutput, TerminalOutput
+
+# scene is an existing engine.core.scene.Scene
+snapshot = scene.evaluate(EvaluationContext.from_time(1.0, fps=30))
+config = RenderConfig(columns=120, rows=40, glyph_palette="dense")
+frame = ASCIIRenderer(config).render(
+    snapshot,
+    OrthographicCamera(width=120, height=40, view_height=24),
+)
+print(TerminalOutput(colour=True).render(frame))
+PNGOutput(font_size=16).save(frame, "output/frame.png")
 ```
+
+See [the M3 renderer architecture](docs/architecture/ascii-renderer.md) for supported geometry, sampling, compositing, configuration, and current limitations.

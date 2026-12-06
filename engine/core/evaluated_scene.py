@@ -33,6 +33,7 @@ class EvaluatedObject:
     geometries: tuple[Geometry, ...]
     animated_properties: tuple[AnimatedProperty, ...] = ()
     particle_system_states: tuple[ParticleSystemState, ...] = ()
+    particle_system_spaces: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
